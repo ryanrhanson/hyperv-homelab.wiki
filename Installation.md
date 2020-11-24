@@ -30,7 +30,8 @@ You will need to modify the homelab.sh script itself as part of the setup, as th
 - SLEEP_TIME - How long (in seconds) to wait for a vm to boot before attempting further action. Defaults to 45, highly depends on your system.
 
 ## WSL Communication
-Please note that you will need to run the command shown in `homelab.sh wsl_forward` on boot, in an elevated powershell prompt. This is because the interface for wsl does not persist across reboots. In the future, I'll detail options for having this run automatically.
+Please note that you will need to run the command shown in `homelab.sh wsl_forward` on boot, in an elevated powershell prompt. This is because the interface for wsl does not persist across reboots. In the future, I'll detail options for having this run automatically. For reference, the command to run in Administrator Powershell is  
+`Get-NetIPInterface | where {$_.InterfaceAlias -eq 'vEthernet (WSL)' -or $_.InterfaceAlias -eq 'vEthernet (Default Switch)'} | Set-NetIPInterface -Forwarding Enabled`
 
 ## Testing it out
 If you already have a template in your templates directory (testable via `homelab.sh templates`) you can try provisioning a vm, using the following as an example (with a Cent8-Base.vhdx template)  
