@@ -29,6 +29,9 @@ You will need to modify the homelab.sh script itself as part of the setup, as th
 - SCRIPT_PATH - The path to the `homelab_scripts` directory **as seen by WSL** that contains the helper scripts used by homelab.sh Unless you move homelab.sh to another location, the default should typically work for you.
 - SLEEP_TIME - How long (in seconds) to wait for a vm to boot before attempting further action. Defaults to 45, highly depends on your system.
 
+## WSL Communication
+Please note that you will need to run the command shown in `homelab.sh wsl_forward` on boot, in an elevated powershell prompt. This is because the interface for wsl does not persist across reboots. In the future, I'll detail options for having this run automatically.
+
 ## Testing it out
 If you already have a template in your templates directory (testable via `homelab.sh templates`) you can try provisioning a vm, using the following as an example (with a Cent8-Base.vhdx template)  
 `~/homelab-abomination/homelab.sh provision -n "CentOS 8 Test VM" -m 2048 -c 2 -p -s -t "Cent8-Base.vhdx"`  
