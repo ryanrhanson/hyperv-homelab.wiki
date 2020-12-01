@@ -1,7 +1,5 @@
 General usage details for the various homelab commands.
 
-[[_TOC_]]
-
 # Listing VMs
 `homelab list` - Pulls a list of VMs known to Hyper-V, listing their current state, uptime, allocated cores, maximum ram, and known, non link-local IPs.
 
