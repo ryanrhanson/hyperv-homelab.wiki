@@ -10,11 +10,14 @@ Establishing a template is fairly straightforward. In each of the example templa
 
 # Post Install Steps
 ***
-With CentOS, I brought all packages up to date, installed hyperv-tools, hyperv-daemons, and vim, enabled the hyper-v daemons, and then followed an online guide to prepare the VM as a template[^3].  
+With CentOS, I brought all packages up to date, installed hyperv-tools, hyperv-daemons, and vim, enabled the hyper-v daemons, and then followed an online guide to prepare the VM as a template[^3]. Finally, /etc/machine-id was removed, and a job to create it was added to /etc/crontab.
+
 ```
 yum -y update
 yum -y install hyperv-tools hyperv-daemons vim
 systemctl enable hypervkvpd.service hypervvssd.service hypervfcopyd.service
+rm -f /etc/machine-id
+echo '@reboot root [ ! -f /etc/machine-id ] && systemd-machine-id-setup' >> /etc/crontab
 shutdown -r now
 ```
 For Ubuntu, I simply ran the server installation, brought packages up to date, and installed the linux-tools-azure and linux-azure packages (switching to an Azure-optimized kernel), then enabled the hv-kvp-daemon and hv-fcopy-daemon services.   
