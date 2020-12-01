@@ -32,7 +32,7 @@ You will need to modify the homelab.sh script itself as part of the setup, as th
 Please note that you will need to run the command shown in `homelab.sh wsl_forward` on boot, in an elevated powershell prompt. This is because the interface for wsl does not persist across reboots. For reference, the command to run in Administrator Powershell is  
 `Get-NetIPInterface | where {$_.InterfaceAlias -eq 'vEthernet (WSL)' -or $_.InterfaceAlias -eq 'vEthernet (Default Switch)'} | Set-NetIPInterface -Forwarding Enabled`
 
-Alternatively, you can run homelab.sh wsl_forward --create_task, and a scheduled task will be registered to run this command on logon to Windows.
+Alternatively, you can run `homelab.sh wsl_forward --create_task`, and a scheduled task will be registered to run this command on logon to Windows.
 
 ## Testing it out
 If you already have a template in your templates directory (testable via `homelab.sh templates`) you can try provisioning a vm, using the following as an example (with a Cent8-Base.vhdx template)  
